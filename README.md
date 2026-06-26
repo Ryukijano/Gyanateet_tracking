@@ -2,6 +2,8 @@
 
 Frozen DINOv2 encoder + per-track GOT-JEPA predictor SSL + DETR detection + ReID tracking for laparoscopic surgery (CholecTrack20 / Cholec80).
 
+**Docs:** [AGENTS.md](AGENTS.md) · [Experiment timeline](docs/EXPERIMENT_TIMELINE.md) · [Branches & repos](docs/BRANCHES_AND_REPOS.md) · [Training stages](docs/TRAINING_STAGES.md) · Unified mirror: [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2)
+
 ## Architecture Overview
 
 Layered system diagram (canonical Mermaid, init block, classDefs, training boundaries): [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
