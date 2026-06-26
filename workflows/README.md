@@ -2,6 +2,9 @@
 
 GOT-JEPA surgical MOT on CholecTrack20. Agent skills sourced from [Ryukijano/agent-skills](https://github.com/Ryukijano/agent-skills) plus MOT-specific project skills.
 
+> **REPO_MARKER** `REPO_ID=gyanateet_tracking` · Spark GOT-JEPA lab only.  
+> **Two-repo map:** [docs/REPO_ROLES.md](../docs/REPO_ROLES.md) · V-JEPA2 / TDV → [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2).
+
 ## MOT workflows
 
 | Workflow | Devin playbook | Cursor command | Skill |
@@ -46,6 +49,6 @@ GOT-JEPA surgical MOT on CholecTrack20. Agent skills sourced from [Ryukijano/age
 workflows/devin/         # Devin playbooks for MOT
 ```
 
-**Canonical docs:** `AGENTS.md`, `workflows/CURSOR_AGENT_INDEX.md`, `agent_docs/cursor_explore_mot_training_pipeline.md`
+**Canonical docs:** `AGENTS.md`, [docs/REPO_ROLES.md](../docs/REPO_ROLES.md), `workflows/CURSOR_AGENT_INDEX.md`, `agent_docs/cursor_explore_mot_training_pipeline.md`
 
 **Cursor:** Type `/` in chat. **Devin:** Upload `.devin.md` playbooks. **@Browser:** `/mot-browser-research` + `AGENTS.md`.

@@ -1,3 +1,9 @@
+# AGENTS.md — Gyanateet_tracking
+
+> **REPO_MARKER** `REPO_ID=gyanateet_tracking` · `PIPELINE=got_jepa_mot` · `MACHINE=dgx_spark`  
+> **Role:** primary Spark lab for GOT-JEPA MOT. **Not** V-JEPA2 RF-DETR (`code/`) — that lives in [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2).  
+> **Repo map:** [docs/REPO_ROLES.md](docs/REPO_ROLES.md) · [docs/BRANCHES_AND_REPOS.md](docs/BRANCHES_AND_REPOS.md)
+
 ## Learned User Preferences
 
 - Stage 1 trains a precision-leaning pseudo-label teacher (`detector_only: true`), not a final detector optimized for raw mAP.
@@ -24,7 +30,7 @@
 - Git LFS push blocked on Cholec_Vjepa-2 ("Git LFS disabled for this repository"); ~1.7GB checkpoints copied locally; enable LFS via `docs/ENABLE_GIT_LFS.md` + `scripts/upload_checkpoints_lfs.sh`, or use HF Hub.
 - Recommended next: (1) merge `tdv-pretraining` DETR fix + LoRA config into Spark `Gyanateet_tracking`; (2) push checkpoints via LFS or HF; (3) retrain Stage 1 on AIRE gated on mAP@50; (4) finish TDV 29k→60k; (5) full HOTA eval Stage 3 vs Stage 4 with tuned tracker thresholds.
 - Eval infra: `scripts/eval_checkpoint.py --mot-eval --stratify-smoke`, `scripts/eval_mot_hota.py`, smoke-stratified HOTA in `core_app/mot/eval.py`; CT20 test MP4 fallback when no `Frames/`; `pytest tests/test_mot_smoke.py` (39 passed Jun 2026).
-- **Docs on GitHub:** `docs/EXPERIMENT_TIMELINE.md` (run history), `docs/BRANCHES_AND_REPOS.md` (branches/paths); mirrored in [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2).
+- **Docs on GitHub:** `docs/REPO_ROLES.md` (repo/pipeline markers), `docs/EXPERIMENT_TIMELINE.md` (run history), `docs/BRANCHES_AND_REPOS.md` (branches/paths); mirrored in [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2).
 - Stage 2 `_step_stage2_jepa` only calls `encode_frames` + `GOTJEPAWrapper`—never `model.forward()` or OccuSolver; trains student per-track predictor + ProjNet + Expander (teacher frozen).
 - Local CholecTrack20: `data/cholectrack20`; canonical splits in `core_app/data/splits.py`; SSL excludes Cholec80 videos overlapping CT20 val/test: `video01,06,07,12,25,30,39`.
 - Stage-1 configs: `configs/train_mot/dinov2/cholec20-mot-stage1-supervised.yaml` (baseline); LoRA variant `cholec20-mot-stage1-lora-detect`; AIRE SurgeNet variant `cholec20-mot-stage1-surgenet.yaml`.

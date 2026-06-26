@@ -8,6 +8,20 @@ description: >-
 
 # MOT Repo Orientation
 
+## Repo identity (read first)
+
+```yaml
+REPO_ID: gyanateet_tracking
+PIPELINE: got_jepa_mot
+MACHINE: dgx_spark
+```
+
+| This repo | Sibling |
+|-----------|---------|
+| Spark GOT-JEPA lab (`core_app/`) | [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2) — V-JEPA2 `code/` + AIRE `tdv-pretraining` |
+
+**Full map:** [docs/REPO_ROLES.md](../../docs/REPO_ROLES.md) · [docs/BRANCHES_AND_REPOS.md](../../docs/BRANCHES_AND_REPOS.md)
+
 ## Root
 
 `/home/aimsgroupuol/AIMSgeneral/Gyanateet_tracking`
@@ -57,7 +71,7 @@ Stage 4: OccuSolver + optional geometry (lean = CoTracker + depth)
 
 When `@Browser` + repo understanding is requested:
 
-1. Read `AGENTS.md` and `agent_docs/cursor_explore_mot_training_pipeline.md`
+1. Read `AGENTS.md`, [docs/REPO_ROLES.md](../../docs/REPO_ROLES.md), and `agent_docs/cursor_explore_mot_training_pipeline.md`
 2. Skim `core_app/mot/main.py` and `trainer.py` stage branches
 3. List configs under `configs/train_mot/dinov2/`
 4. Check `outputs/mot/` for latest checkpoints

@@ -2,6 +2,9 @@
 
 Skills, commands, and workflows for Gyanateet_tracking. Cross-project skills from [Ryukijano/agent-skills](https://github.com/Ryukijano/agent-skills).
 
+> **REPO_MARKER** `REPO_ID=gyanateet_tracking` · `PIPELINE=got_jepa_mot`  
+> **Repo map (read first):** [docs/REPO_ROLES.md](../docs/REPO_ROLES.md) — sibling [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2) has V-JEPA2 `code/` + AIRE branches.
+
 ## Project skills (`.cursor/skills/`)
 
 | Skill | Trigger |

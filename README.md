@@ -2,7 +2,34 @@
 
 Frozen DINOv2 encoder + per-track GOT-JEPA predictor SSL + DETR detection + ReID tracking for laparoscopic surgery (CholecTrack20 / Cholec80).
 
-**Docs:** [AGENTS.md](AGENTS.md) · [Experiment timeline](docs/EXPERIMENT_TIMELINE.md) · [Branches & repos](docs/BRANCHES_AND_REPOS.md) · [Training stages](docs/TRAINING_STAGES.md) · Unified mirror: [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2)
+---
+
+> **REPO_MARKER** `REPO_ID=gyanateet_tracking` · `PIPELINE=got_jepa_mot` · `MACHINE=dgx_spark`
+
+| | **This repo** | **Sibling** [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2) |
+|---|---------------|-----------------------------------------------------------------------------|
+| **Role** | Primary Spark lab for GOT-JEPA MOT | Unified GitHub umbrella (two pipelines + LFS + AIRE) |
+| **Train here** | `python -m core_app.mot.main` | Mirror on `spark-lfs-setup`; or V-JEPA2 on `main` |
+| **Has** | `core_app/`, agent skills, local `outputs/mot/` | `code/` (RF-DETR), TDV on `tdv-pretraining` |
+| **Does not have** | V-JEPA2 `code/` pipeline | — |
+
+**Agent / human map:** [docs/REPO_ROLES.md](docs/REPO_ROLES.md) · [docs/BRANCHES_AND_REPOS.md](docs/BRANCHES_AND_REPOS.md)
+
+---
+
+**Docs:** [AGENTS.md](AGENTS.md) · [Repo roles](docs/REPO_ROLES.md) · [Experiment timeline](docs/EXPERIMENT_TIMELINE.md) · [Training stages](docs/TRAINING_STAGES.md) · Mirror: [Cholec_Vjepa-2 `spark-lfs-setup`](https://github.com/Ryukijano/Cholec_Vjepa-2/tree/spark-lfs-setup)
+
+## Which repo should I use?
+
+| Goal | Repo |
+|------|------|
+| Train GOT-JEPA Stages 1–4 on DGX Spark | **This repo** (`Gyanateet_tracking`) |
+| Cursor/Windsurf MOT skills and workflows | **This repo** (`.cursor/`, `workflows/`) |
+| RF-DETR + V-JEPA2 SurgiTrack++ | [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2) → `code/` on `main` |
+| TDV Stage 0 or DETR spatial-shape fix on AIRE | [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2) → `tdv-pretraining` |
+| Publish docs + LFS checkpoints to GitHub | [Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2) → `spark-lfs-setup` |
+
+Both repos target **CholecTrack20**; they are complementary research lines, not duplicates.
 
 ## Architecture Overview
 
@@ -60,10 +87,11 @@ Key components at inference:
 ## Installation
 
 ```bash
-# Clone repository
-cd surgi_world_track
+# Clone (Spark canonical path)
+cd /home/aimsgroupuol/AIMSgeneral/Gyanateet_tracking
 
-# Install dependencies
+conda activate surgi_track
+export XFORMERS_DISABLED=1   # GB10 / DGX Spark
 pip install -r requirements.txt
 ```
 
@@ -193,7 +221,7 @@ augmentation:
 ## Project Structure
 
 ```
-surgi_world_track/
+Gyanateet_tracking/
 ├── core_app/
 │   ├── mot/                      # Main MOT pipeline
 │   │   ├── system.py             # SurgicalMOTSystem (encoder + neck + DETR + predictor + ReID)
@@ -230,9 +258,13 @@ surgi_world_track/
 │   ├── run_mot_stage4.sh         # Stage 4 launcher
 │   └── run_world_model.sh        # V-JEPA 2.1 launcher (legacy)
 ├── docs/
+│   ├── REPO_ROLES.md             # Gyanateet_tracking vs Cholec_Vjepa-2 (agents read first)
+│   ├── BRANCHES_AND_REPOS.md     # Branches, paths, checkpoints
+│   ├── EXPERIMENT_TIMELINE.md    # Run history
 │   ├── ARCHITECTURE.md           # Canonical Mermaid system diagram
 │   ├── TRAINING_STAGES.md        # Full stage-by-stage guide
 │   └── multi_object_tracking_research.md
+├── workflows/                    # Cursor / Devin agent index
 └── tests/
     └── test_mot_smoke.py         # CPU-only smoke tests
 ```
@@ -290,6 +322,14 @@ L_consist = cos_sim(ω_sem, ω_sem+geo)      # prevent geometry overwriting sema
 3. **Corruption probabilities matter**: If `jepa_cov` explodes, raise `smoke_p`/`blur_p` so the student actually sees corruption.
 4. **L40S batch sizes**: Stage 1/3 → batch_size=4 with DINOv2-S/14. Stage 2 → batch_size=4 (two encoder forwards). Stage 4 → batch_size=1 (VGGT + CoTracker are heavy).
 5. **Debug mode**: `--debugmode True` truncates to 32 train / 16 val clips for fast iteration.
+
+## Related repositories
+
+| Repo | Pipeline | When to use |
+|------|----------|-------------|
+| **[Gyanateet_tracking](https://github.com/Ryukijano/Gyanateet_tracking)** (this repo) | `got_jepa_mot` | Spark training, eval, agent tooling |
+| **[Cholec_Vjepa-2](https://github.com/Ryukijano/Cholec_Vjepa-2)** | `vjepa2_surgitrack` + mirror | RF-DETR Re-ID (`code/`), GitHub LFS, AIRE TDV |
+| **[Temporal_Difference-Vision](https://github.com/Ryukijano/Temporal_Difference-Vision)** | TDV reference | Upstream TDV paper implementation |
 
 ## References
 
