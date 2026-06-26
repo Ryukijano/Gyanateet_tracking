@@ -291,6 +291,40 @@ L_consist = cos_sim(ω_sem, ω_sem+geo)      # prevent geometry overwriting sema
 4. **L40S batch sizes**: Stage 1/3 → batch_size=4 with DINOv2-S/14. Stage 2 → batch_size=4 (two encoder forwards). Stage 4 → batch_size=1 (VGGT + CoTracker are heavy).
 5. **Debug mode**: `--debugmode True` truncates to 32 train / 16 val clips for fast iteration.
 
+## Current Experiment Status (Jun 2026)
+
+See [`EXPERIMENTS.md`](EXPERIMENTS.md) for the full experiment log with results.
+
+### Completed
+- **MAE pretraining** (ConvNeXt-v2 atto, 300 epochs, 3× L40S) — checkpoints in `checkpoints/mae_3gpu/`
+- **DINOv2 linear probe + finetune** on colonoscopy frames
+- **RF-DETR ablation study** (7/8 variants complete on CholecTrack20):
+  - Baseline EMA mAP@50:95 = **0.5410** (dominates all ablations)
+  - Key finding: pretrained weights are the single most important factor (-74% without)
+  - EMA smoothing provides 3.1× boost over regular mAP
+  - See `scripts/got_jepa/run_rfdetr_ablations_multigpu.sh` and `compare_rfdetr_ablations.py`
+
+### In Progress
+- **Stage 1 MOT training** (SurgeNetDINO) — paused at epoch 5/20, val loss bug fixed, needs resume
+- **TDV pretraining** — model collapse at step 29k, fix applied (gradual unfreeze + L2-SP), needs restart
+
+### Blocked
+- **Stage 2 GOT-JEPA SSL** — needs Stage 1 checkpoint at mAP@50 ~0.45
+- **SSL corpus rebuild** — needs good Stage 1 checkpoint for pseudo-annotation generation
+
+### Bug fixes applied
+1. Label off-by-one in CholecTrack20 data loader (0-indexed IDs)
+2. Validation loss always 0.0 (DETR training flag not set during eval)
+3. NCCL SIGSEGV on L40S PCIe GPUs (P2P disabled)
+4. PyTorch Lightning CSVLogger header mismatch crash (monkey-patched)
+5. Optimizer state mismatch when resuming on different GPU count
+
+### Environment
+```
+conda activate endofm-lv  # Python 3.11, PyTorch 2.7.0+cu126
+export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_NET=Socket
+```
+
 ## References
 
 - **GOT-JEPA** (TCSVT 2026): https://arxiv.org/abs/2602.14771 — teacher-student predictor SSL for tracking
